@@ -1,0 +1,5 @@
+name: SecretBlueprint
+version: 1.0.0
+main: kr.secretblueprint.SecretBlueprintPlugin
+api-version: '26.3'
+description: 시크릿 레시피로 만드는 특수 아이템 (노치 사과, 방사능 화살, 스테로이드, 겉날개 갑옷, 강화된 돌풍구) + 닉네임 명령어

@@ -1,0 +1,56 @@
+# SecretBlueprint 설정 (바꾼 뒤에는 서버를 껐다 켜야 적용돼요)
+
+# 방사능 효과 레벨 (1 = I, 2 = II)
+radiation:
+  wither-level: 2
+  poison-level: 2
+  hunger-level: 2
+  # 방사능 물약을 마셨을 때 걸리는 시간(초)
+  potion-seconds:
+    wither: 15
+    poison: 20
+    hunger: 30
+    nausea: 15
+  # 방사능 화살에 맞았을 때 실제로 걸리는 시간(초)
+  arrow-seconds:
+    wither: 30
+    poison: 30
+    hunger: 30
+    nausea: 30
+  # 방사능 화살에 맞으면 방어력을 무시하고 즉시 깎이는 체력 (체력 8 = 하트 4칸)
+  arrow-instant-damage: 8
+  # 방사능 화살에 맞으면 꽁꽁 어는 시간(초)
+  arrow-frozen-seconds: 10
+
+# 스테로이드: 버프는 오래, 디버프(구속·멀미·어둠)는 짧게 같이 걸려요
+steroid:
+  buff-seconds: 300     # 5분
+  debuff-seconds: 30
+  strength-level: 2
+  speed-level: 2
+  resistance-level: 2
+
+# 강화된 돌풍구 (이동기): 한 번 쓰면 여러 개가 쓴 방향으로 겹쳐서 날아가고, 터질 때 힘이 합쳐져요
+enhanced-wind-charge:
+  count: 10             # 한 번에 나가는 개수 (많을수록 크게 날아가요)
+  formation: stack      # stack = 전부 겹쳐서 / row = 가로로 나란히 / column = 세로로 쌓아서 / queue = 앞뒤로 줄지어
+  spacing: 0.7          # 돌풍구 사이 간격(칸) - stack 에서는 쓰지 않아요
+  speed: 1.5            # 날아가는 속도 (기본 돌풍구와 같은 값)
+  cooldown-ticks: 20    # 다시 쓸 수 있을 때까지 시간 (20틱 = 1초)
+
+# 강화된 불사의 토템: 죽음을 막아도 사라지지 않아요 (마크 기본 토템보다 효과가 약간 약해요)
+# 기본 토템은 재생 II 45초 / 흡수 II 5초 / 화염 저항 40초
+totem:
+  enhanced:
+    regeneration-seconds: 30
+    regeneration-level: 2
+    absorption-seconds: 5
+    absorption-level: 1
+    fire-resistance-seconds: 25
+    # 한 번 쓴 뒤 다시 효과가 나기까지 걸리는 시간(초). 이 시간 안에 또 죽으면 그대로 죽어요. 0이면 제한 없음
+    reuse-cooldown-seconds: 10
+
+# 인챈트된 황금 당근: 먹으면 포화 효과
+golden-carrot:
+  saturation-seconds: 15
+  saturation-level: 1
